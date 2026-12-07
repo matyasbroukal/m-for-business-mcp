@@ -1,0 +1,15 @@
+{
+  "name": "m-for-business",
+  "description": "M for Business plugin for Claude, by Brouky: event organizer tools for M and M Perfect Strangers over MCP.",
+  "owner": {
+    "name": "Brouky",
+    "url": "https://brouky.tech"
+  },
+  "plugins": [
+    {
+      "name": "m-for-business",
+      "source": "./",
+      "description": "Create, publish and promote events in M and M Perfect Strangers, sell tickets and check guests in, all from Claude."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "m-for-business",
+  "version": "1.0.0",
+  "description": "Run your events in M (M: Dates & Friends IRL) and M Perfect Strangers from Claude: create and publish events, post updates to everyone going, manage co-hosts, tickets and check-in, ratings, team and organizer profile, and read stats.",
+  "author": {
+    "name": "Brouky",
+    "url": "https://brouky.tech"
+  },
+  "homepage": "https://socialevents.cz/developers",
+  "repository": "https://github.com/matyasbroukal/m-for-business-mcp",
+  "license": "MIT",
+  "keywords": [
+    "events",
+    "event management",
+    "tickets",
+    "organizers",
+    "social",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://socialevents.cz/privacy"
+}

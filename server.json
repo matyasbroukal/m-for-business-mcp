@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.brouky/m-for-business",
+  "title": "M for Business",
+  "description": "Event organizer tools for the M and M Perfect Strangers apps: events, tickets, check-in, stats.",
+  "version": "1.0.0",
+  "websiteUrl": "https://socialevents.cz/developers",
+  "repository": {
+    "url": "https://github.com/matyasbroukal/m-for-business-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.mtheapp.com/icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://socialevents.cz/api/mcp"
+    }
+  ]
+}
