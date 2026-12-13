@@ -48,72 +48,90 @@ An organizer API key (`mev_…`, Dashboard → API keys) also works as `Authoriz
 
 ## Tools (organizer)
 
-Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`). Tools that cancel, delete, hide or refund
-are marked destructive so your client asks before running them.
+76 tools. Every tool carries MCP annotations (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`,
+`openWorldHint`). Tools that cancel, delete, hide or refund are marked destructive so your client asks before running them.
+
+The tool list is public: `tools/list` (and `ping`) answer without signing in, so you can see every tool before you
+connect. Running a tool (`tools/call`) needs "Sign in with M" or an organizer key.
 
 | Tool | What it does |
 |---|---|
-| `create_event` | Create an event in M and MLife. Published immediately unless publish is false. Same externalId + source updates the existing event. |
+| `create_event` | Create an event in M and M Perfect Strangers. Published immediately unless publish is false. Same externalId + source updates the existing event. |
 | `update_event` | Change an event. Only the fields you send change. publish true/false publishes or unpublishes it. |
-| `cancel_event` | Cancel an event. Final: people going are told. Optional reason. |
-| `list_events` | List your events, newest start first. |
-| `get_event` | One event with its link and counts. |
+| `cancel_event` | Cancel an event. Final: people going are told. Optional reason. *(destructive)* |
+| `list_events` | List your events, newest start first. *(read-only)* |
+| `get_event` | One event with its link and counts. *(read-only)* |
 | `post_update` | Post an update on the event page; everyone going gets it by push and email. |
-| `get_stats` | Views, interested, going and checked-in counts for an event (never who). |
-| `organizer_get` | Your organizer: name, type, city, slug, plan and limits, team, places. |
+| `get_stats` | Views, interested, going and checked-in counts for an event (never who). *(read-only)* |
+| `organizer_get` | Your organizer: name, type, city, slug, plan and limits, team, places. *(read-only)* |
 | `organizer_update` | Edit your organizer profile: name, city, country, bio (about), photo/logo (logoUrl), cover, website, contactEmail (where M for Business emails go). |
-| `organizer_profile` | Your public profile as people see it (socialevents.cz/o/<slug>): rating, upcoming and past events. |
-| `organizer_overview` | Dashboard numbers: events by state, last 30 days views/going, upcoming events, promotions. |
+| `organizer_profile` | Your public profile as people see it (socialevents.cz/o/<slug>): rating, upcoming and past events. *(read-only)* |
+| `organizer_overview` | Dashboard numbers: events by state, last 30 days views/going, upcoming events, promotions. *(read-only)* |
 | `media_upload` | Upload an image (base64, max 3 MB) and get an https URL for logos, covers, event images or posts. |
-| `places_search` | Find MLife map places (venues) by name to use as an event place (uniqueId). |
+| `places_search` | Find M map places (venues) by name to use as an event place (uniqueId). *(read-only)* |
 | `places_link` | Claim a map place as your venue (an admin approves it). |
-| `team_list` | Team members of your organizer (name, email, role). |
+| `team_list` | Team members of your organizer (name, email, role). *(read-only)* |
 | `team_add` | Add a team member by the email of their M account. Roles: admin, editor. |
-| `team_remove` | Remove a team member by email. |
+| `team_remove` | Remove a team member by email. *(destructive)* |
 | `events_publish` | Publish a draft or unpublished event. |
-| `events_unpublish` | Take a published event off the apps (back to editable). |
-| `events_delete` | Delete a draft or unpublished event (cancel published ones instead). |
+| `events_unpublish` | Take a published event off the apps (back to editable). *(destructive)* |
+| `events_delete` | Delete a draft or unpublished event (cancel published ones instead). *(destructive)* |
 | `events_duplicate` | Copy an event to a new date (a new draft; publish:true publishes it). Use for repeating events. |
-| `events_attendees` | Counts of interested / going / checked in, plus first names only of people who chose to share them with you. Never profiles. |
+| `events_attendees` | Counts of interested / going / checked in, plus first names only of people who chose to share them with you. Never profiles. *(read-only)* |
 | `cohosts_invite` | Invite another organizer to co-host your event (by their organizer id or an email). Max 4 co-hosts. |
-| `cohosts_inbox` | Co-host invitations you sent and received. |
+| `cohosts_inbox` | Co-host invitations you sent and received. *(read-only)* |
 | `cohosts_respond` | Accept or decline a co-host invitation. |
-| `cohosts_remove` | End a co-hosting (invitation id). |
-| `cohosts_list` | Hosts and co-hosts of an event. |
-| `posts_list` | Posts (updates) on an event, newest first. |
-| `posts_hide` | Hide (or show again) a post, usually an attendee post. Optionally report it to the M team with a reason. Main organizer or co-host. |
-| `posts_all` | All posts of your event incl. hidden and reported ones (attendee posts show First L. only). |
-| `posts_delete` | Delete a post. |
-| `ratings_list` | Ratings of your events (stars, text, first name + initial), incl. hidden and reported ones. |
+| `cohosts_remove` | End a co-hosting (invitation id). *(destructive)* |
+| `cohosts_list` | Hosts and co-hosts of an event. *(read-only)* |
+| `posts_list` | Posts (updates) on an event, newest first. *(read-only)* |
+| `posts_hide` | Hide (or show again) a post, usually an attendee post. Optionally report it to the M team with a reason. Main organizer or co-host. *(destructive)* |
+| `posts_all` | All posts of your event incl. hidden and reported ones (attendee posts show First L. only). *(read-only)* |
+| `posts_delete` | Delete a post. *(destructive)* |
+| `live_get` | Live tools of an event: which widgets are on (announcement, agenda, polls, qa, mingle), mode, agenda with now/next, polls with results, questions (First L. or anonymous), mingle round status and counts. *(read-only)* |
+| `live_settings` | Turn live widgets on/off and set them up. widgets {announcement, agenda, polls, qa, mingle: bool}; mode networking \| friendship \| dating (mingle grouping rules); announcement (one pinned line, "" clears); qa {anonymous, moderated}; mingle {groupSize 2-8, minutes 3-60, method smart\|random, spots [names], checkedInOnly}; agenda (same as live.agenda). |
+| `live_agenda` | Replace the agenda (schedule). items: [{startsAt ISO, endsAt ISO optional, title, note optional, room optional}], up to 60. Attendees see Now / Next. |
+| `live_poll_save` | Create or edit a poll (send pollId to edit). kind choice (2-10 options, multi for multiple choice) or rating (1-5 stars). results live \| closed (shown after closing) \| hidden (only you). open:true opens it now. pulse:true = one-tap rating poll "How is it going so far?", opened at once. |
+| `live_poll_state` | Open, close or reset to draft a poll, and/or change who sees results (live \| closed \| hidden). |
+| `live_poll_delete` | Delete a poll and its votes. *(destructive)* |
+| `live_question` | Moderate an audience question: pin \| unpin \| answered \| unanswered \| hide \| show \| approve (pre-moderated questions). |
+| `live_mingle_start` | Start a mingle round (ends the running one). mandatory (default true): everyone checked in (or going, if checkedInOnly is false) is put in a group, no joining; mandatory false: only people who tapped Join. Groups are smart (by mode: networking roles/needs, friendship interests, dating gender/preferences/age) or random, never repeating partners from earlier rounds. type groups (group number + meeting spot) or quest (icebreaker: each group gets a number or colour, quest number \| colour, "find the others with number 47", optional prompt for the group). Each person is told by push. Settings are saved as defaults. |
+| `live_sets` | Live poll sets of an event (survey or quiz), with their questions and state (draft \| running \| ended). *(read-only)* |
+| `live_set_save` | Create or edit a live poll set (send setId to edit; questions only before it starts). Guests answer one question at a time on their phone, always anonymously. mode survey (after answering they see that question's stats) or quiz (each question has correct options; right/wrong shown after the timer; at the end each phone shows score, place and a 4-letter code you can check in live.set_results). questions: [{ text, options: [2-6 texts], correct: [option texts or 0-based indexes] (quiz), multi, seconds 5-120 (default 20) }], up to 30. keepAnswers: keep individual answers after the event (default: deleted, totals kept). |
+| `live_set_delete` | Delete a live poll set and its answers. *(destructive)* |
+| `live_set_run` | Run a live poll set: start (opens question 1 with its timer; ends any other running set; starting an ended set again clears its answers) \| next (opens the next question, or ends after the last) \| close (closes the current question early) \| end. Returns the results. |
+| `live_set_results` | Results of a live poll set: totals per option for each question; for a quiz the leaderboard (rank, score, seconds, code; never names). *(read-only)* |
+| `live_mingle_end` | End the running mingle round now. *(destructive)* |
+| `ratings_list` | Ratings of your events (stars, text, first name + initial), incl. hidden and reported ones. *(read-only)* |
 | `ratings_report` | Report a rating text as unfair or abusive (hidden until reviewed). |
 | `gratitude_create` | Send a thank-you card (optionally with a perk) to people who went to / checked in at an event. |
-| `gratitude_list` | Your gratitude cards and how many were redeemed. |
+| `gratitude_list` | Your gratitude cards and how many were redeemed. *(read-only)* |
 | `gratitude_redeem` | Mark a guest's card used (the code they show you). |
 | `ads_quote` | Price and availability of promoting an event or place in a city for given ISO weeks. |
 | `ads_create_draft` | Create a promotion DRAFT. Paying for it is done on socialevents.cz/business (the answer has the link). |
-| `ads_list` | Your promotions and their status. |
-| `ads_stats` | Impressions and clicks of a promotion. |
-| `billing_status` | Your plan, trial and limits (read-only; plans are bought on the web). |
-| `claim_status` | Claim state of an organizer page (default: your own): unclaimed or claimed, and which routes a signed-in person could use. The claim itself needs a person signed in at socialevents.cz. |
-| `organizers_similar` | Organizers like you: same space (mreach/mlife), overlapping event categories, same city or country, with their recent and upcoming event counts and rating (from 3). Public information only. |
-| `billing_invoices` | Your invoices (owner/admin key). |
-| `billing_plans` | Plans and prices. |
+| `ads_list` | Your promotions and their status. *(read-only)* |
+| `ads_stats` | Impressions and clicks of a promotion. *(read-only)* |
+| `billing_status` | Your plan, trial and limits (read-only; plans are bought on the web). *(read-only)* |
+| `claim_status` | Claim state of an organizer page (default: your own): unclaimed or claimed, and which routes a signed-in person could use. The claim itself needs a person signed in at socialevents.cz. *(read-only)* |
+| `referrals_get` | Your referral program: you earn 30% of the net subscription revenue (after VAT and store fees) of people who sign up through your link. Returns your code, web and app links, sign-ups, paying people, earned / pending (30-day refund hold) / available / paid out per currency in minor units (cents), a per-month table and the first names of recent sign-ups. Never who paid what. *(read-only)* |
+| `organizers_similar` | Organizers like you: same space (mreach/mlife), overlapping event categories, same city or country, with their recent and upcoming event counts and rating (from 3). Public information only. *(read-only)* |
+| `billing_invoices` | Your invoices (owner/admin key). *(read-only)* |
+| `billing_plans` | Plans and prices. *(read-only)* |
 | `billing_start_trial` | Start the free Pro trial (once per business, no card). |
 | `billing_redeem_promo` | Redeem a promo code for free Pro time. |
-| `payouts_status` | Stripe payouts (Connect) status: connected, ready to sell paid tickets, missing details, your ticket fee percent. |
+| `payouts_status` | Stripe payouts (Connect) status: connected, ready to sell paid tickets, missing details, your ticket fee percent. *(read-only)* |
 | `payouts_onboarding_link` | A Stripe link where the owner/admin connects or finishes payouts (open it in a browser). |
 | `payouts_dashboard_link` | One-time link to your Stripe Express dashboard (payouts, refunds, invoices). |
-| `tickets_types` | Ticket types of an event with sold / held / remaining. |
+| `tickets_types` | Ticket types of an event with sold / held / remaining. *(read-only)* |
 | `tickets_type_save` | Create or change a ticket type (send typeId to change one). price 0 = free. Price changes only affect new sales; currency is fixed once sold; quantity empty = unlimited. |
-| `tickets_type_delete` | Delete a ticket type (archived instead when anything was sold). |
-| `tickets_sales` | Ticket sales of an event: per type sold / checked in / revenue, totals (gross, refunded, fee, net), approvals and waitlist counts. |
-| `tickets_orders` | Orders of an event (buyer and ticket holder names, items, amounts, status). Names are for check-in only. |
-| `tickets_refund` | Refund an order (owner/admin key): all of it, chosen tickets (ticketIds), or an amount. Money goes back through Stripe; refunded tickets stop working. |
+| `tickets_type_delete` | Delete a ticket type (archived instead when anything was sold). *(destructive)* |
+| `tickets_sales` | Ticket sales of an event: per type sold / checked in / revenue, totals (gross, refunded, fee, net), approvals and waitlist counts. *(read-only)* |
+| `tickets_orders` | Orders of an event (buyer and ticket holder names, items, amounts, status). Names are for check-in only. *(read-only)* |
+| `tickets_refund` | Refund an order (owner/admin key): all of it, chosen tickets (ticketIds), or an amount. Money goes back through Stripe; refunded tickets stop working. *(destructive)* |
 | `tickets_approve` | Approve or decline an order waiting for approval (approve true/false, optional message to the buyer). Approved paid orders get a pay link. |
-| `tickets_waitlist` | Waitlist of an event (first name + initial, ticket type, position). |
+| `tickets_waitlist` | Waitlist of an event (first name + initial, ticket type, position). *(read-only)* |
 | `tickets_checkin` | Check in a ticket by its QR code text (MT1....) or ticketId; undo:true reverts. Answers valid / already_used / refunded / wrong_event / invalid. |
-| `tickets_search` | Find tickets of an event by holder name (for manual check-in). |
-| `whoami` | Who this key belongs to and what it may do. |
+| `tickets_search` | Find tickets of an event by holder name (for manual check-in). *(read-only)* |
+| `whoami` | Who this key belongs to and what it may do. *(read-only)* |
 
 ## Examples
 
