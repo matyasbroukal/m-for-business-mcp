@@ -1,6 +1,8 @@
 # M for Business MCP server
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-tech.brouky%2Fm--for--business-134A31)](https://registry.modelcontextprotocol.io/v0/servers?search=tech.brouky/m-for-business)
+[![M for Business MCP connector](https://glama.ai/mcp/connectors/tech.brouky/m-for-business/badges/score.svg)](https://glama.ai/mcp/connectors/tech.brouky/m-for-business)
+[![mcptry](https://mcptry.com/badge/tech.brouky/m-for-business)](https://mcptry.com/servers/tech.brouky/m-for-business)
 
 Run your events in **M** ([M: Dates & Friends IRL](https://www.mtheapp.com)) and **M Perfect Strangers**
 ([perfectstrangers.app](https://perfectstrangers.app)) from Claude, ChatGPT, Cursor or any MCP client.
@@ -30,6 +32,7 @@ An organizer API key (`mev_…`, Dashboard → API keys) also works as `Authoriz
   /plugin install m-for-business@m-for-business
   ```
 - **ChatGPT**: Settings → Apps & Connectors → Advanced → Developer mode → Create, URL above, authentication OAuth.
+- **Cline**: MCP Servers → Remote Servers → name `m-for-business`, URL above, then sign in when Cline opens the browser. Agents can follow [`llms-install.md`](llms-install.md).
 - **Cursor / VS Code / others**: add a remote (HTTP) server with the URL above.
 
 ```json
@@ -39,6 +42,12 @@ An organizer API key (`mev_…`, Dashboard → API keys) also works as `Authoriz
   }
 }
 ```
+
+## Try it on Glama
+
+The server is listed as a [Glama connector](https://glama.ai/mcp/connectors/tech.brouky/m-for-business). There you can
+browse its tools and their quality score, and test it online in the [MCP Inspector](https://glama.ai/mcp/inspector)
+before you add it to your own client.
 
 ## What it will not do
 
