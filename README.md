@@ -12,6 +12,29 @@ answer ratings, manage your team and organizer profile, and read your numbers. E
 
 Published by [Brouky](https://brouky.tech) (Harambe Czech s.r.o., Prague).
 
+## Find events: no sign-in
+
+A second endpoint searches the events listed on [socialevents.cz](https://socialevents.cz) (Prague, other Czech cities and
+other countries) with no sign-in and no key:
+
+```
+https://socialevents.cz/api/mcp/events
+```
+
+It has three read-only tools: `search_events`, `get_event` and `list_cities`. Add it as a custom connector in Claude or
+ChatGPT, or:
+
+```json
+{
+  "mcpServers": {
+    "socialevents": { "type": "http", "url": "https://socialevents.cz/api/mcp/events" }
+  }
+}
+```
+
+The same data as JSON: `GET https://socialevents.cz/api/v1/events?city=prague&when=weekend` (no key; see
+[socialevents.cz/developers](https://socialevents.cz/developers)). The organizer endpoint below has these three tools too.
+
 ## Connect
 
 Remote MCP server, streamable HTTP:
@@ -54,6 +77,14 @@ before you add it to your own client.
 - **No buying.** Plans and promotions are paid on [socialevents.cz/business](https://socialevents.cz/business), never through MCP.
 - **No attendee identities.** Tools return counts, and first names only of people who chose to share them.
 - Each connection is a key named "<app> (connector)" in Dashboard → API. Revoke it there to disconnect.
+
+## Tools (event search, no sign-in)
+
+| Tool | What it does |
+| --- | --- |
+| `search_events` | Find upcoming events by city, country, dates (`when` or `from`/`to`), topic, free or paid, format and words. *(read-only)* |
+| `get_event` | One event by id, with its description, venue, organizer and links. *(read-only)* |
+| `list_cities` | Cities with upcoming events, with counts and this weekend's count. *(read-only)* |
 
 ## Tools (organizer)
 
